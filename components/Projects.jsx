@@ -24,13 +24,19 @@ export default function Projects() {
           {PROJECTS.map((p, i) => (
             <article key={p.id} className="group relative flex flex-col bg-[#0a0a0a] border border-white/10 hover:border-amber-500/60 transition-all duration-300">
               <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.image}
-                  alt={p.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                />
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-900/40 via-[#171717] to-black">
+                    <span className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white/70">{p.name}</span>
+                  </div>
+                )
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute top-3 left-3 px-2 py-1 bg-black/70 backdrop-blur-sm border border-white/10 text-[10px] font-mono-body uppercase tracking-[0.25em] text-amber-500">
                   {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
@@ -43,7 +49,9 @@ export default function Projects() {
                     <p className="text-[10px] font-mono-body uppercase tracking-[0.25em] text-gray-500 mb-1">{p.subtitle}</p>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight group-hover:text-amber-500 transition-colors">{p.name}</h3>
                   </div>
-                  <ArrowUpRight size={20} className="text-gray-500 group-hover:text-amber-500 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`View ${p.name} repository`} className="shrink-0 text-gray-500 hover:text-amber-500" onClick={(event) => event.stopPropagation()}>
+                    <ArrowUpRight size={20} />
+                  </a>
                 </div>
 
                 <ul className="mt-4 space-y-2 text-sm font-mono-body text-gray-400 leading-relaxed">
@@ -54,6 +62,10 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
+
+                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 self-start text-xs font-mono-body uppercase tracking-[0.15em] text-amber-500 hover:text-amber-300 transition-colors">
+                  {p.repoPrivate ? 'View repository (private)' : 'View repository'} <ArrowUpRight size={14} />
+                </a>
 
                 <div className="mt-6 flex flex-wrap gap-1.5 pt-5 border-t border-white/10">
                   {p.stack.map((t) => (
