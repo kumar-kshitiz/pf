@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { Mail, Github, Linkedin, Phone, Send } from 'lucide-react'
+import { Mail, Github, Linkedin, Send } from 'lucide-react'
 import { PROFILE } from '../lib/data'
 import useReveal from '../hooks/useReveal'
 
@@ -47,7 +47,6 @@ export default function Contact() {
 
   const links = [
     { icon: Mail,     label: PROFILE.email,                      href: `mailto:${PROFILE.email}` },
-    { icon: Phone,    label: PROFILE.phone,                      href: `tel:${PROFILE.phone.replace(/\s+/g, '')}` },
     { icon: Github,   label: `github/${PROFILE.githubHandle}`,   href: PROFILE.github },
     { icon: Linkedin, label: `linkedin/${PROFILE.linkedinHandle}`, href: PROFILE.linkedin },
   ]
