@@ -25,7 +25,6 @@ export default function Projects() {
             <article key={p.id} className="group relative flex flex-col bg-[#0a0a0a] border border-white/10 hover:border-amber-500/60 transition-all duration-300">
               <div className="relative aspect-[16/10] overflow-hidden bg-black">
                 {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={p.image}
                     alt={p.name}
