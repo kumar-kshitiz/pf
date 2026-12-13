@@ -35,7 +35,7 @@ export default function Projects() {
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-900/40 via-[#171717] to-black">
                     <span className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white/70">{p.name}</span>
                   </div>
-                )
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute top-3 left-3 px-2 py-1 bg-black/70 backdrop-blur-sm border border-white/10 text-[10px] font-mono-body uppercase tracking-[0.25em] text-amber-500">
                   {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
