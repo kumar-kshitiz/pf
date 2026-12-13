@@ -48,7 +48,7 @@ export default function Projects() {
                     <p className="text-[10px] font-mono-body uppercase tracking-[0.25em] text-gray-500 mb-1">{p.subtitle}</p>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight group-hover:text-amber-500 transition-colors">{p.name}</h3>
                   </div>
-                  <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`View ${p.name} repository`} className="shrink-0 text-gray-500 hover:text-amber-500" onClick={(event) => event.stopPropagation()}>
+                  <a href={p.site || p.repo} target="_blank" rel="noopener noreferrer" aria-label={p.site ? `Visit ${p.name} live site` : `View ${p.name} repository`} className="shrink-0 text-gray-500 hover:text-amber-500" onClick={(event) => event.stopPropagation()}>
                     <ArrowUpRight size={20} />
                   </a>
                 </div>
@@ -62,8 +62,8 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 self-start text-xs font-mono-body uppercase tracking-[0.15em] text-amber-500 hover:text-amber-300 transition-colors">
-                  {p.repoPrivate ? 'View repository (private)' : 'View repository'} <ArrowUpRight size={14} />
+                <a href={p.site || p.repo} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 self-start text-xs font-mono-body uppercase tracking-[0.15em] text-amber-500 hover:text-amber-300 transition-colors">
+                  {p.site ? 'Visit live site' : p.repoPrivate ? 'View repository (private)' : 'View repository'} <ArrowUpRight size={14} />
                 </a>
 
                 <div className="mt-6 flex flex-wrap gap-1.5 pt-5 border-t border-white/10">
